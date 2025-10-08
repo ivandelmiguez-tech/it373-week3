@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Library App</title>
+    <link rel="stylesheet" href="{% static 'library/style.css' %}" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <!-- optional: put your logo in static/library/logo.png -->
+            <i class='bxr  bx-book-open'  ></i> 
+            <span class="brand-text">Library App</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="books-section" aria-labelledby="books-heading">
+            <h2 id="books-heading" class="section-title">Available Books</h2>
+
+            <div class="book-grid">
+                {% for book in books %}
+                    <article class="book-card">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="meta"><strong>Author:</strong> <span class="meta-value">{{ book.author.name }}</span></p>
+                        <p class="meta"><strong>Published:</strong> <span class="meta-value">{{ book.published }}</span></p>
+                        <p class="meta"><strong>Categories:</strong>
+                            {% for cat in book.categories.all %}
+                                <span class="category">{{ cat.name }}</span>{% if not forloop.last %} {% endif %}
+                            {% endfor %}
+                        </p>
+                    </article>
+                {% empty %}
+                    <p class="empty">No books available at the moment.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <aside class="categories-section" aria-labelledby="cat-heading">
+            <h2 id="cat-heading" class="section-title">Categories</h2>
+            <ul class="category-list">
+                {% for category in categories %}
+                    <li class="category-item">{{ category.name }}</li>
+                {% empty %}
+                    <li class="category-item">No categories found.</li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Library App — Made with Django</p>
+    </footer>
+</body>
+</html>
